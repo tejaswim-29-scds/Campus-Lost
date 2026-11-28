@@ -9,12 +9,13 @@
 </head>
 <body>
 
-    <header>
+    <header class="page-header">
         <h1>Search Lost and Found Items</h1>
         <p>Sai University</p>
+        <a href="index.html">Home</a>
     </header>
 
-    <main>
+    <main class="page-main">
         <h2>Find Your Item</h2>
 
         <form id="searchForm">
@@ -25,11 +26,21 @@
             </p>
 
             <p>
+                <label for="searchCategory">Category</label>
+                <input type="text" id="searchCategory" placeholder="e.g. Electronics">
+            </p>
+
+            <p>
+                <label for="searchLocation">Location</label>
+                <input type="text" id="searchLocation" placeholder="e.g. Library">
+            </p>
+
+            <p>
                 <label for="searchType">Item Type</label>
                 <select id="searchType">
                     <option value="">All Items</option>
-                    <option value="lost">Lost</option>
-                    <option value="found">Found</option>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
                 </select>
             </p>
 

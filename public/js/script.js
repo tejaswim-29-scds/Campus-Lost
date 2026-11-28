@@ -68,11 +68,23 @@ function createItemCard(item) {
     type.textContent =
         "Type: " + (item.type || "Not specified");
 
+    const category = document.createElement("p");
+    category.textContent =
+        "Category: " + (item.category || "Not specified");
+
     const status = document.createElement("p");
     status.textContent =
         "Status: " + (item.status || "Available");
 
-    card.append(heading, description, location, type, status);
+    card.append(heading, description, location, category, type, status);
+
+    if (item.type === "Found" && item.status !== "Claimed" && item._id) {
+        const claimLink = document.createElement("a");
+        claimLink.href = `claim.html?itemId=${encodeURIComponent(item._id)}`;
+        claimLink.className = "dashboard-action";
+        claimLink.textContent = "Claim this item";
+        card.appendChild(claimLink);
+    }
 
     return card;
 }
@@ -219,6 +231,12 @@ if (loginForm) {
 const itemForm = document.getElementById("itemForm");
 
 if (itemForm) {
+    const listingType = document.getElementById("listingType");
+    const requestedType = new URLSearchParams(window.location.search).get("type");
+    if (listingType && ["Lost", "Found"].includes(requestedType)) {
+        listingType.value = requestedType;
+    }
+
     itemForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
@@ -244,6 +262,7 @@ if (itemForm) {
             type: document.getElementById("listingType").value
         };
 
+        const submitButton = itemForm.querySelector('button[type="submit"]');
         if (
             !itemData.title ||
             !itemData.category ||
@@ -257,6 +276,7 @@ if (itemForm) {
         }
 
         showMessage(itemMessage, "Submitting item...", "blue");
+        if (submitButton) submitButton.disabled = true;
 
         try {
             const response = await fetch("/api/items", {
@@ -278,6 +298,9 @@ if (itemForm) {
                 );
 
                 itemForm.reset();
+                if (listingType && ["Lost", "Found"].includes(requestedType)) {
+                    listingType.value = requestedType;
+                }
             } else {
                 showMessage(
                     itemMessage,
@@ -292,6 +315,8 @@ if (itemForm) {
                 itemMessage,
                 "Unable to connect to the server."
             );
+        } finally {
+            if (submitButton) submitButton.disabled = false;
         }
     });
 }
@@ -313,6 +338,8 @@ if (searchForm) {
             .toLowerCase();
 
         const searchType = document.getElementById("searchType").value;
+        const searchCategory = document.getElementById("searchCategory").value.trim().toLowerCase();
+        const searchLocation = document.getElementById("searchLocation").value.trim().toLowerCase();
         const results = document.getElementById("searchResults");
 
         if (!results) return;
@@ -334,6 +361,8 @@ if (searchForm) {
             const filteredItems = items.filter((item) => {
                 const title = (item.title || "").toLowerCase();
                 const description = (item.description || "").toLowerCase();
+                const category = (item.category || "").toLowerCase();
+                const location = (item.location || "").toLowerCase();
                 const type = item.type || "";
 
                 const matchesText =
@@ -343,8 +372,12 @@ if (searchForm) {
 
                 const matchesType =
                     !searchType || type === searchType;
+                const matchesCategory =
+                    !searchCategory || category.includes(searchCategory);
+                const matchesLocation =
+                    !searchLocation || location.includes(searchLocation);
 
-                return matchesText && matchesType;
+                return matchesText && matchesType && matchesCategory && matchesLocation;
             });
 
             results.innerHTML = "";
@@ -375,6 +408,10 @@ if (searchForm) {
 const claimForm = document.getElementById("claimForm");
 
 if (claimForm) {
+    const itemIdInput = document.getElementById("itemId");
+    const selectedItemId = new URLSearchParams(window.location.search).get("itemId");
+    if (itemIdInput && selectedItemId) itemIdInput.value = selectedItemId;
+
     claimForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 

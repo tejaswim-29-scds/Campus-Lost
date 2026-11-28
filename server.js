@@ -13,14 +13,11 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/items', itemRoutes);
 app.use('/api/claims', claimRoutes);
-
-app.get('/', (req, res) => {
-    res.send('Welcome to Campus Lost and Found Portal!');
-});
 
 app.get('/api/test', (req, res) => {
     res.json({

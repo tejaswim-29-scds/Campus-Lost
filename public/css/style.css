@@ -214,6 +214,139 @@ p {
     box-shadow: 0 5px 12px rgba(50, 15, 20, 0.15);
 }
 
+/* ==========================================
+   SECONDARY PAGES AND FORMS
+========================================== */
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 22px max(20px, calc((100% - 1100px) / 2));
+    background: #FFFCFA;
+    box-shadow: 0 3px 10px rgba(100, 65, 45, 0.10);
+}
+
+.page-header h1,
+.page-header p {
+    margin: 0;
+}
+
+.page-header a,
+.container > a {
+    color: #8F1726;
+    font-weight: bold;
+}
+
+.page-main {
+    width: min(760px, 100%);
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+.page-main form,
+.container {
+    background: #FFFCFA;
+    border: 1px solid #E8D7CA;
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: 0 5px 18px rgba(100, 65, 45, 0.08);
+}
+
+.page-main input,
+.page-main select,
+.page-main textarea,
+.container input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CDB8AA;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.page-main button,
+.container button {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 20px;
+    background: #8F1726;
+    color: white;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.page-main button:hover,
+.container button:hover {
+    background: #6F1020;
+}
+
+.page-main button:disabled,
+.container button:disabled {
+    cursor: wait;
+    opacity: 0.7;
+}
+
+#searchResults,
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.item-card {
+    overflow-wrap: anywhere;
+    background: #FFFCFA;
+    border: 1px solid #E8D7CA;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 5px 18px rgba(100, 65, 45, 0.08);
+}
+
+.item-card .dashboard-action {
+    margin-top: 10px;
+}
+
+.container {
+    width: min(460px, calc(100% - 32px));
+    margin: 50px auto;
+}
+
+.container label {
+    display: block;
+    margin: 14px 0 6px;
+    font-weight: bold;
+}
+
+.footer {
+    margin-top: 60px;
+    padding: 26px 20px;
+    background: #6F1020;
+    color: white;
+    text-align: center;
+}
+
+.footer h3,
+.footer p,
+.footer a {
+    color: white;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 16px 0;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
 
 /* ==========================================
    HOMEPAGE NAVIGATION BAR
