@@ -56,5 +56,5 @@ const itemSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-
-module.exports = mongoose.model('Item', itemSchema);
+const mongoose = require('mongoose');
+module.exports = mongoose.models.Item || mongoose.model('Item', itemSchema);
