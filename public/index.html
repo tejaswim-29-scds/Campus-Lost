@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Campus Lost and Found Portal | Sai University</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <div class="nav-brand">
+            <h2>Campus Lost & Found</h2>
+            <p>Sai University</p>
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="search.html" class="nav-btn">Search Items</a>
+            <a href="login.html" class="nav-btn">Login</a>
+            <a href="register.html" class="nav-btn register-btn">Register</a>
+        </div>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">SAI UNIVERSITY</span>
+
+                <h1>Lost Something?<br>Found Something?</h1>
+
+                <p>
+                    Your campus lost and found portal.
+                    Report, search and recover your belongings
+                    with ease.
+                </p>
+
+            </div>
+
+            <!-- ACTION CARDS -->
+            <div class="action-cards">
+
+                <a href="search.html" class="action-card">
+                    <div class="action-icon">🔍</div>
+                    <h2>Search Items</h2>
+                    <p>Find your missing belongings</p>
+                    <span>Search Now →</span>
+                </a>
+
+                <a href="report-item.html?type=Lost" class="action-card">
+                    <div class="action-icon">📦</div>
+                    <h2>Report Lost</h2>
+                    <p>Report an item you lost</p>
+                    <span>Continue →</span>
+                </a>
+
+                <a href="report-item.html?type=Found" class="action-card">
+                    <div class="action-icon">🎒</div>
+                    <h2>Report Found</h2>
+                    <p>Report an item you found</p>
+                    <span>Continue →</span>
+                </a>
+
+                <a href="dashboard.html" class="action-card">
+                    <div class="action-icon">👤</div>
+                    <h2>My Dashboard</h2>
+                    <p>View your items and claims</p>
+                    <span>Continue →</span>
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENTLY REPORTED ITEMS -->
+        <section class="home-section">
+
+            <div class="section-heading">
+                <span class="section-tag">CAMPUS UPDATES</span>
+
+                <h2>Recently Reported Items</h2>
+
+                <p>
+                    Take a look at the latest lost and found reports.
+                </p>
+            </div>
+
+            <!-- JavaScript loads items here -->
+            <div id="latest-items" class="latest-items-grid">
+                <p>Loading items...</p>
+            </div>
+
+            <div class="section-footer">
+                <a href="search.html" class="view-all-btn">
+                    View All Items →
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+        <section class="home-section">
+
+            <div class="section-heading">
+                <span class="section-tag">SIMPLE & EASY</span>
+
+                <h2>How It Works</h2>
+
+                <p>
+                    Recover your belongings in four simple steps.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">📦</div>
+
+                    <h3>Report an Item</h3>
+
+                    <p>
+                        Tell us about an item you lost or found
+                        on campus.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">🔍</div>
+
+                    <h3>Search Items</h3>
+
+                    <p>
+                        Browse reported items and find your
+                        missing belongings.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">📝</div>
+
+                    <h3>Submit a Claim</h3>
+
+                    <p>
+                        Submit a claim if you recognize an
+                        item as yours.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">🎒</div>
+
+                    <h3>Recover Your Item</h3>
+
+                    <p>
+                        Track your claim and arrange to
+                        recover your item.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PORTAL FEATURES -->
+        <section class="home-section features-section">
+
+            <div class="section-heading">
+                <span class="section-tag">YOUR CAMPUS PORTAL</span>
+
+                <h2>Portal Features</h2>
+
+                <p>
+                    Everything you need to manage lost and
+                    found items.
+                </p>
+            </div>
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">👤</div>
+
+                    <div>
+                        <h3>Student Accounts</h3>
+
+                        <p>
+                            Register and log in to manage
+                            your reports.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">📋</div>
+
+                    <div>
+                        <h3>Item Reporting</h3>
+
+                        <p>
+                            Report lost or found items
+                            with their details.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🔎</div>
+
+                    <div>
+                        <h3>Easy Search</h3>
+
+                        <p>
+                            Search items by name,
+                            category or location.
+                        </p>
+                    </div>
+
+                </div>
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🤝</div>
+
+                    <div>
+                        <h3>Claim Tracking</h3>
+
+                        <p>
+                            Submit claims and check
+                            their status.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>Campus Lost & Found</h3>
+
+        <p>Sai University</p>
+
+        <p>
+            Helping students reconnect with their belongings.
+        </p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="search.html">Search Items</a>
+            <a href="login.html">Login</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 Sai University - Campus Lost and Found Portal
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

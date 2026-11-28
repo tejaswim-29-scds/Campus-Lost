@@ -1,0 +1,39 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claim Item - Campus Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Claim an Item</h1>
+        <p>Sai University</p>
+    </header>
+
+    <main>
+        <form id="claimForm">
+
+            <p>
+                <label for="itemId">Item ID</label>
+                <input type="text" id="itemId" required>
+            </p>
+
+            <p>
+                <label for="claimDescription">Why is this your item?</label>
+                <textarea id="claimDescription" rows="5" required></textarea>
+            </p>
+
+            <button type="submit">Submit Claim</button>
+
+            <p id="claimMessage"></p>
+
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

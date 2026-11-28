@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Dashboard - Campus Lost and Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- DASHBOARD HEADER -->
+    <header class="dashboard-header">
+
+        <div>
+            <h1>Student Dashboard</h1>
+            <p>Sai University</p>
+        </div>
+
+        <button id="logoutBtn" type="button">
+            Logout
+            
+        </button>
+
+    </header>
+
+
+    <!-- DASHBOARD MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <section class="dashboard-welcome">
+            <h2>Welcome to Your Dashboard</h2>
+
+            <p>
+                Manage your reported lost and found items
+                and track your claims here.
+            </p>
+        </section>
+
+
+        <!-- DASHBOARD NAVIGATION -->
+        <section class="dashboard-actions">
+
+            <a href="report-item.html" class="dashboard-action">
+                Report an Item
+            </a>
+
+            <a href="search.html" class="dashboard-action">
+                Search Items
+            </a>
+
+            <a href="claim.html" class="dashboard-action">
+                Submit a Claim
+            </a>
+
+        </section>
+
+
+        <!-- MY REPORTED ITEMS -->
+        <section class="dashboard-section">
+
+            <h2>My Reported Items</h2>
+
+            <div id="myItems" class="card-container">
+                <p>Loading your items...</p>
+            </div>
+
+        </section>
+
+
+        <!-- MY CLAIMS -->
+        <section class="dashboard-section">
+
+            <h2>My Claims</h2>
+
+            <div id="myClaims" class="card-container">
+                <p>Loading your claims...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>© 2026 Sai University - Campus Lost and Found Portal</p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Check whether the user is logged in
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+            window.location.href = "login.html";
+        }
+    </script>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>

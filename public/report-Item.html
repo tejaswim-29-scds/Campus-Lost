@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - Campus Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Report a Lost or Found Item</h1>
+        <p>Sai University</p>
+    </header>
+
+    <main>
+        <form id="itemForm">
+
+            <p>
+                <label for="itemName">Item Name</label>
+                <input type="text" id="itemName" required>
+            </p>
+
+            <p>
+                <label for="category">Category</label>
+                <input type="text" id="category" required>
+            </p>
+
+            <p>
+                <label for="description">Description</label>
+                <input type="text" id="description" required>
+            </p>
+
+            <p>
+                <label for="location">Location</label>
+                <input type="text" id="location" required>
+            </p>
+
+            <p>
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </p>
+
+            <p>
+                <label for="listingType">Report Type</label>
+                <select id="listingType" required>
+                    <option value="lost">Lost Item</option>
+                    <option value="found">Found Item</option>
+                </select>
+            </p>
+
+            <button type="submit">Submit Report</button>
+            <p id="itemMessage"></p>
+
+        </form>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

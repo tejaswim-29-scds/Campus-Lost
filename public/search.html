@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Items - Campus Lost and Found</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Search Lost and Found Items</h1>
+        <p>Sai University</p>
+    </header>
+
+    <main>
+        <h2>Find Your Item</h2>
+
+        <form id="searchForm">
+            <p>
+                <label for="searchInput">Search by item name</label>
+                <input type="text" id="searchInput"
+                       placeholder="Enter item name">
+            </p>
+
+            <p>
+                <label for="searchType">Item Type</label>
+                <select id="searchType">
+                    <option value="">All Items</option>
+                    <option value="lost">Lost</option>
+                    <option value="found">Found</option>
+                </select>
+            </p>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <div id="searchResults"></div>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - Campus Lost and Found</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Login</h1>
+        <p>Sai University</p>
+    </header>
+
+    <main>
+        <form id="loginForm">
+
+            <h2>Welcome Back</h2>
+            <p>Login to your Campus Lost and Found account.</p>
+
+            <p>
+                <label for="email">University Email</label><br>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+            </p>
+
+            <p>
+                <label for="password">Password</label><br>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </p>
+
+            <button type="submit">Login</button>
+
+            <p id="message" role="status" aria-live="polite"></p>
+
+            <p>
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+
+            <p>
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </form>
+    </main>
+
+    <script src="js/login.js"></script>
+
+</body>
+</html>
