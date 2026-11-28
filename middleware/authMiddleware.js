@@ -1,72 +1,67 @@
+const jwt = require("jsonwebtoken");
 
-const jwt = require('jsonwebtoken');
-
-// 1. PROTECT MIDDLEWARE
 const protect = (req, res, next) => {
-    try {
-        const authHeader = req.headers.authorization;
+  const authHeader = req.headers.authorization;
 
-        if (!authHeader || !authHeader.startsWith('Bearer ')) {
-            return res.status(401).json({
-                success: false,
-                message: 'Access denied. Please login first.'
-            });
-        }
+  if (!authHeader || !authHeader.startsWith("Bearer ")) {
+    return res.status(401).json({
+      message: "Access denied. Please log in."
+    });
+  }
 
-        const token = authHeader.split(' ')[1];
+  const token = authHeader.split(" ")[1];
 
-        if (!token) {
-            return res.status(401).json({
-                success: false,
-                message: 'Token is missing.'
-            });
-        }
+  if (!token) {
+    return res.status(401).json({
+      message: "Token missing."
+    });
+  }
 
-        if (!process.env.JWT_SECRET) {
-            return res.status(500).json({
-                success: false,
-                message: 'JWT_SECRET is not configured.'
-            });
-        }
+  if (!process.env.JWT_SECRET) {
+    return res.status(500).json({
+      message: "JWT_SECRET is not configured."
+    });
+  }
 
-        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
 
-        req.user = {
-            id: decoded.userId,
-            role: decoded.role || 'user'
-        };
+    req.user = {
+      id: decoded.id || decoded.userId,
+      role: decoded.role || "student"
+    };
 
-        next();
-
-    } catch (error) {
-        return res.status(401).json({
-            success: false,
-            message: 'Invalid or expired token.'
-        });
-    }
-};
-
-// 2. ADMIN ONLY MIDDLEWARE
-const adminOnly = (req, res, next) => {
-    if (!req.user) {
-        return res.status(401).json({
-            success: false,
-            message: 'Please login first.'
-        });
-    }
-
-    if (req.user.role !== 'admin') {
-        return res.status(403).json({
-            success: false,
-            message: 'Access denied. Admin only.'
-        });
+    if (!req.user.id) {
+      return res.status(401).json({
+        message: "Invalid token user."
+      });
     }
 
     next();
+  } catch (error) {
+    return res.status(401).json({
+      message: "Invalid or expired token."
+    });
+  }
 };
 
-// 3. EXPORT MIDDLEWARES
+const adminOnly = (req, res, next) => {
+  if (!req.user) {
+    return res.status(401).json({
+      message: "Please log in first."
+    });
+  }
+
+  if (req.user.role !== "admin") {
+    return res.status(403).json({
+      message: "Admin access required."
+    });
+  }
+
+  next();
+};
+
 module.exports = {
-    protect,
-    adminOnly
+  protect,
+  adminOnly
 };

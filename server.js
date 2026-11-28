@@ -9,7 +9,7 @@ const path = require('path');
 const connectDB = require('./config/db');
 
 const authRoutes = require('./routes/authRoutes');
-const itemRoutes = require('./routes/ItemRoutes');
+const itemRoutes = require('./routes/itemRoutes');
 const claimRoutes = require('./routes/claimRoutes');
 
 const app = express();
