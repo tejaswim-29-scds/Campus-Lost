@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const itemSchema = new mongoose.Schema(
     {
         title: {
@@ -53,5 +54,5 @@ const itemSchema = new mongoose.Schema(
         timestamps: true
     }
 );
-const mongoose = require('mongoose');
+
 module.exports = mongoose.models.Item || mongoose.model('Item', itemSchema);
