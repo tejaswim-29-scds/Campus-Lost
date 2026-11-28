@@ -2,7 +2,7 @@
 const express = require("express");
 
 const Claim = require("../models/claim");
-const Item = require("../models/item");
+const Item = require("../models/Item");
 
 const { protect, adminOnly } = require("../middleware/authMiddleware");
 
