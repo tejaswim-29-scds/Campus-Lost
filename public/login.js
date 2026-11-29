@@ -8,7 +8,6 @@ form.addEventListener("submit", async (event) => {
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
 
-    // Check required fields
     if (!email || !password) {
         message.textContent = "Please enter your email and password.";
         message.style.color = "red";
@@ -19,28 +18,38 @@ form.addEventListener("submit", async (event) => {
     message.style.color = "blue";
 
     try {
-        const response = await fetch("https://campus-lost-4.onrender.com/api/auth/login", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                email: email,
-                password: password
-            })
-        });
+        const response = await fetch(
+            "https://campus-lost-4.onrender.com/api/auth/login",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            }
+        );
 
         const data = await response.json();
 
         if (response.ok && data.token) {
+
             // Save JWT token
             localStorage.setItem("token", data.token);
+
+            // Check user role
+            const role = data.user?.role;
 
             message.textContent = "Login successful! Redirecting...";
             message.style.color = "green";
 
-            // Go to dashboard
-            window.location.href = "dashboard.html";
+            if (role === "admin") {
+                window.location.href = "admin-dashboard.html";
+            } else {
+                window.location.href = "dashboard.html";
+            }
 
         } else {
             message.textContent =
