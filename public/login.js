@@ -19,7 +19,7 @@ form.addEventListener("submit", async (event) => {
     message.style.color = "blue";
 
     try {
-        const response = await fetch("/api/auth/login", {
+        const response = await fetch("https://campus-lost-4.onrender.com/api/auth/login", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
