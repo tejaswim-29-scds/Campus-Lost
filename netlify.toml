@@ -1,0 +1,10 @@
+# This project has no compile step: the frontend is plain HTML/CSS/JS in
+# public/. Netlify installs dependencies from package-lock.json with npm
+# and publishes public/ as-is.
+[build]
+  command = ""
+  publish = "public"
+
+[build.environment]
+  # mongoose 9 / mongodb 7 require Node >= 20.19
+  NODE_VERSION = "22"
