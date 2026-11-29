@@ -1,4 +1,3 @@
-
 const form = document.getElementById("adminLoginForm");
 const message = document.getElementById("message");
 
