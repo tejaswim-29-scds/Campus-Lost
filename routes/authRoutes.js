@@ -7,7 +7,9 @@ const User = require('../models/user');
 
 const router = express.Router();
 
-// Register
+// =========================
+// REGISTER
+// =========================
 router.post('/register', async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -26,8 +28,10 @@ router.post('/register', async (req, res) => {
             });
         }
 
+        const normalizedEmail = email.toLowerCase();
+
         const existingUser = await User.findOne({
-            email: email.toLowerCase()
+            email: normalizedEmail
         });
 
         if (existingUser) {
@@ -39,10 +43,12 @@ router.post('/register', async (req, res) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
 
+        // Public registration always creates a normal user
         const user = await User.create({
             name,
-            email: email.toLowerCase(),
-            password: hashedPassword
+            email: normalizedEmail,
+            password: hashedPassword,
+            role: 'user'
         });
 
         return res.status(201).json({
@@ -51,9 +57,11 @@ router.post('/register', async (req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
+
     } catch (error) {
         console.error('Register error:', error.message);
 
@@ -64,7 +72,9 @@ router.post('/register', async (req, res) => {
     }
 });
 
-// Login
+// =========================
+// LOGIN
+// =========================
 router.post('/login', async (req, res) => {
     try {
         const { email, password } = req.body;
@@ -104,14 +114,20 @@ router.post('/login', async (req, res) => {
         if (!secret) {
             return res.status(500).json({
                 success: false,
-                message: 'JWT_SECRET is missing in .env'
+                message: 'JWT_SECRET is missing in environment variables'
             });
         }
 
+        // Include the user's role in the JWT
         const token = jwt.sign(
-            { userId: user._id },
+            {
+                userId: user._id,
+                role: user.role
+            },
             secret,
-            { expiresIn: '7d' }
+            {
+                expiresIn: '7d'
+            }
         );
 
         return res.status(200).json({
@@ -121,9 +137,11 @@ router.post('/login', async (req, res) => {
             user: {
                 id: user._id,
                 name: user.name,
-                email: user.email
+                email: user.email,
+                role: user.role
             }
         });
+
     } catch (error) {
         console.error('Login error:', error.message);
 
